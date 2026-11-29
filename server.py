@@ -1,8 +1,8 @@
+import json
+import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
-import json
-import sqlite3
 
 BASE_DIR = Path(__file__).resolve().parent
 SCRIPTS_DIR = (BASE_DIR / "scripts").resolve()
@@ -105,19 +105,25 @@ class ExpenseHandler(BaseHTTPRequestHandler):
             self.send_file(FORM_HTML, "text/html; charset=utf-8", BASE_DIR)
 
         elif path == "/scripts/form.js":
-            self.send_file(FORM_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
+            self.send_file(
+                FORM_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR
+            )
 
         elif path == "/view":
             self.send_file(VIEW_HTML, "text/html; charset=utf-8", BASE_DIR)
 
         elif path == "/scripts/view.js":
-            self.send_file(VIEW_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
+            self.send_file(
+                VIEW_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR
+            )
 
         elif path == "/manage":
             self.send_file(MANAGE_HTML, "text/html; charset=utf-8", BASE_DIR)
 
         elif path == "/scripts/manage.js":
-            self.send_file(MANAGE_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
+            self.send_file(
+                MANAGE_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR
+            )
 
         elif path == "/api/expenses":
             expenses = get_all_expenses()
@@ -163,7 +169,7 @@ class ExpenseHandler(BaseHTTPRequestHandler):
         prefix = "/api/expenses/"
 
         if path.startswith(prefix):
-            id_part = path[len(prefix):]
+            id_part = path[len(prefix) :]
             if not id_part.isdigit():
                 self.send_json(400, {"error": "IDは整数で指定してください"})
                 return
