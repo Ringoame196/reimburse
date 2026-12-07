@@ -13,7 +13,8 @@ def init_db(db_path: Path = DB_PATH) -> None:
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 content TEXT NOT NULL,
                 date TEXT NOT NULL,
-                amount INTEGER NOT NULL
+                amount INTEGER NOT NULL,
+                is_done INTEGER NOT NULL DEFAULT 0 CHECK (is_done IN (0, 1))
             )
             """
         )
