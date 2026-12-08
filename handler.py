@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse
 
-from db import create_expense, get_all_expenses,get_all_log_expenses,done
+from db import create_expense, done, get_all_expenses, get_all_log_expenses
 
 BASE_DIR = Path(__file__).resolve().parent
 SCRIPTS_DIR = (BASE_DIR / "scripts").resolve()
@@ -59,10 +59,8 @@ class ExpenseHandler(BaseHTTPRequestHandler):
             self.send_file(FORM_HTML, "text/html; charset=utf-8", BASE_DIR)
         elif path == "/scripts/form.js":
             self.send_file(FORM_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
-        elif path == "/view":
+        elif path == "/view" or path == "/log":
             self.send_file(VIEW_HTML, "text/html; charset=utf-8", BASE_DIR)
-        elif path == "/log":
-                    self.send_file(VIEW_HTML, "text/html; charset=utf-8", BASE_DIR)
         elif path == "/scripts/view.js":
             self.send_file(VIEW_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
         elif path == "/manage":
