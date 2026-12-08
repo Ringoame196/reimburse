@@ -14,6 +14,7 @@ VIEW_HTML = BASE_DIR / "view.html"
 VIEW_JS = SCRIPTS_DIR / "view.js"
 MANAGE_HTML = BASE_DIR / "manage.html"
 MANAGE_JS = SCRIPTS_DIR / "manage.js"
+NAVBAR_JS = SCRIPTS_DIR / "navbar.js"
 
 
 class ExpenseHandler(BaseHTTPRequestHandler):
@@ -68,6 +69,8 @@ class ExpenseHandler(BaseHTTPRequestHandler):
             self.send_file(MANAGE_HTML, "text/html; charset=utf-8", BASE_DIR)
         elif path == "/scripts/manage.js":
             self.send_file(MANAGE_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
+        elif path == "/scripts/navbar.js":
+            self.send_file(NAVBAR_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
         elif path == "/api/expenses":
             expenses = get_all_expenses()
             self.send_json(200, {"expenses": expenses})
