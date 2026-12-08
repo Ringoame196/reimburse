@@ -3,7 +3,7 @@ from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import urlparse
 
-from db import create_expense, delete_expense, get_all_expenses
+from db import create_expense, get_all_expenses,get_all_log_expenses,done
 
 BASE_DIR = Path(__file__).resolve().parent
 SCRIPTS_DIR = (BASE_DIR / "scripts").resolve()
@@ -60,6 +60,8 @@ class ExpenseHandler(BaseHTTPRequestHandler):
             self.send_file(FORM_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
         elif path == "/view":
             self.send_file(VIEW_HTML, "text/html; charset=utf-8", BASE_DIR)
+        elif path == "/log":
+                    self.send_file(VIEW_HTML, "text/html; charset=utf-8", BASE_DIR)
         elif path == "/scripts/view.js":
             self.send_file(VIEW_JS, "application/javascript; charset=utf-8", SCRIPTS_DIR)
         elif path == "/manage":
@@ -69,6 +71,9 @@ class ExpenseHandler(BaseHTTPRequestHandler):
         elif path == "/api/expenses":
             expenses = get_all_expenses()
             self.send_json(200, {"expenses": expenses})
+        elif path == "/api/expenses/log":
+                    expenses = get_all_log_expenses()
+                    self.send_json(200, {"expenses": expenses})
         else:
             self.send_error(404, "Not Found")
 
@@ -114,7 +119,7 @@ class ExpenseHandler(BaseHTTPRequestHandler):
                 return
 
             expense_id = int(id_part)
-            deleted = delete_expense(expense_id)
+            deleted = done(expense_id)
             if not deleted:
                 self.send_json(404, {"error": "対象の精算データが見つかりません"})
                 return

@@ -4,6 +4,24 @@ const items = document.getElementById('items');
 const totalAmountEl = document.getElementById('total-amount');
 const days = ["日", "月", "火", "水", "木", "金", "土"];
 
+const MODE_CONFIG = {
+  view: {
+    title: "未完了の経費",
+    endpoint: "/api/expenses",
+  },
+  log: {
+    title: "完了ログ",
+    endpoint: "/api/expenses/log",
+  },
+};
+
+function getCurrentMode() {
+  if (window.location.pathname.startsWith("/log")) {
+    return "log";
+  }
+  return document.body.dataset.mode || "view";
+}
+
 function formatDateWithDay(dateStr) {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr).trim());
   if (!match) return String(dateStr);
@@ -18,9 +36,9 @@ function formatDateWithDay(dateStr) {
   return `${dateStr}(${dayOfWeek})`;
 }
 
-async function getJsonData() {
+async function getJsonData(endpoint) {
   try {
-    const res = await fetch('/api/expenses');
+    const res = await fetch(endpoint);
     if (!res.ok) {
       throw new Error(`HTTPエラー: ${res.status}`);
     }
@@ -102,6 +120,16 @@ function renderExpenses(expenses) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  const expenses = await getJsonData();
+  const mode = getCurrentMode();
+  const config = MODE_CONFIG[mode] || MODE_CONFIG.view;
+
+  document.title = config.title;
+
+  const headingEl = document.getElementById('page-title');
+  if (headingEl) {
+    headingEl.textContent = config.title;
+  }
+
+  const expenses = await getJsonData(config.endpoint);
   renderExpenses(expenses);
 });
