@@ -125,9 +125,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.title = config.title;
 
-  const headingEl = document.getElementById('page-title');
-  if (headingEl) {
-    headingEl.textContent = config.title;
+  const titleEl = document.getElementById('title');
+  if (titleEl) {
+    titleEl.textContent = config.title;
   }
 
   const expenses = await getJsonData(config.endpoint);
